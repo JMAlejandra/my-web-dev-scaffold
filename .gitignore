@@ -44,7 +44,6 @@ yarn-error.log*
 skills-lock.json
 
 # AI Agent docs
-/.scratch
 docs/*
 !docs/adr
 
