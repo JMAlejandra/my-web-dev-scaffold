@@ -8,5 +8,5 @@ export default {
   dbCredentials: {
     url: env.DATABASE_URL,
   },
-  tablesFilter: ["t3-bootstrap_*"],
+  tablesFilter: ["t3-docker-scaffold_*"],
 } satisfies Config;
