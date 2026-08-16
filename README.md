@@ -8,11 +8,17 @@ terminology and `docs/adr/` for the architectural decisions behind this setup.
 
 ```sh
 git clone <this-repo-url>
-cd t3-docker-scaffold
+cd my-web-dev-scaffold
 cp .env.example .env
 docker compose up -d
-npm run db:migrate   # or: docker compose exec app npm run db:migrate
 ```
+
+Then apply the initial migration using either workflow (see
+[Database: migrations and seeding](#database-migrations-and-seeding) below
+for the full command table):
+
+- Host-installed npm scripts (primary, requires Node on the host): `npm run db:migrate`
+- Fully containerized (fallback, no host Node required): `docker compose exec app npm run db:migrate`
 
 Then open:
 
@@ -24,13 +30,6 @@ The app ships with the T3 "Stock" example (a `post` router backed by a
 Drizzle-managed Postgres table) so there's something real to click through
 and query once the stack is up. Verify it end-to-end by creating a post from
 the homepage and confirming it shows up in Drizzle Studio's `post` table.
-
-Both migration workflows apply against the same containerized `db` service:
-host-installed npm scripts (`npm run db:migrate`, primary — see
-`docs/adr/0003-host-scripts-primary-migration-path.md`) or their
-`docker compose exec app npm run db:migrate` equivalents (fallback, no host
-Node required). See [Database: migrations and seeding](#database-migrations-and-seeding)
-below for the full command table.
 
 ## Manual smoke-test checklist
 
@@ -62,7 +61,7 @@ much per downstream project to pick a sensible default here, and ripping out
 an unused auth config is more work than adding one when it's actually
 needed.
 
-To add auth to a project created from this template, follow the [NextAuth.js
+To add auth to a downstream project created from this template, follow the [NextAuth.js
 setup guide](https://next-auth.js.org/getting-started/introduction) (or
 Auth.js for newer versions) directly: install the package, add the
 `[...nextauth]` route handler under `src/app/api/auth/`, configure providers,
@@ -110,13 +109,3 @@ against the same database.
 
 The Stock example does not ship a seed script, so there is no `db:seed`
 script here.
-
-### Quick start
-
-```sh
-docker compose up -d
-npm run db:migrate   # or: docker compose exec app npm run db:migrate
-```
-
-Drizzle Studio is always running at the port configured by
-`DRIZZLE_STUDIO_PORT` in `.env`.
