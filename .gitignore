@@ -41,11 +41,15 @@ yarn-error.log*
 # AI Agent stuff
 /.agents
 /.claude
-skills-lock.json
+/.cursor
 
-# AI Agent docs
-docs/*
-!docs/adr
+# Not ignorable
+!skills-lock.json
+!.skills.json
+
+# Scaffold AI Agent Docs
+/docs/scaffold-adr
+/.scratch/t3-docker-scaffold/*
 
 # Internal docs
 /internal-docs

@@ -53,10 +53,64 @@ Check these by hand after cloning or after touching the Docker setup:
       volume and confirm the app still serves working pages afterward. This
       proves the container path alone is sufficient to stand up the stack.
 
+## Installing Skills
+
+This scaffold pins a set of [agent skills](https://skills.sh) in
+`skills-lock.json`. Install them into the repo with:
+
+```sh
+npm run skills:install
+```
+
+This runs `npx skills experimental_install`, which reads `skills-lock.json`
+and fetches each pinned skill (by commit hash) from its source repo. Re-run
+the command after pulling changes to `skills-lock.json` to sync new or
+updated skills.
+
+The following skill packages are currently pinned:
+
+| Skill                                                                                                                                     | Source                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [ask-matt](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md)                                           | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [claude-handoff](https://github.com/mattpocock/skills/blob/main/skills/in-progress/claude-handoff/SKILL.md)                               | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md)                                     | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md)                             | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)                             | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [domain-modeling](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md)                             | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [frontend-design](https://github.com/vercel-labs/open-agents/blob/main/.agents/skills/frontend-design/SKILL.md)                           | [vercel-labs/open-agents](https://github.com/vercel-labs/open-agents) |
+| [git-guardrails-claude-code](https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md)              | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)                                          | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md)                             | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)                                          | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [handoff](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md)                                            | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md)                                         | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [prototype](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)                                         | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [research](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md)                                           | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [resolving-merge-conflicts](https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md)         | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [scaffold-exercises](https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md)                              | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)           | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [setup-pre-commit](https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md)                                  | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [setup-ts-deep-modules](https://github.com/mattpocock/skills/blob/main/skills/in-progress/setup-ts-deep-modules/SKILL.md)                 | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [shadcn](https://github.com/shadcn/ui/blob/main/skills/shadcn/SKILL.md)                                                                   | [shadcn/ui](https://github.com/shadcn/ui)                             |
+| [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md)                                                     | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [teach](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md)                                                | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [to-questionnaire](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md)                          | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)                                             | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)                                       | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [triage](https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md)                                               | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [wait-what](https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md)                                        | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [wayfinder](https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md)                                         | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [wizard](https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/SKILL.md)                                               | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+| [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)                      | [mattpocock/skills](https://github.com/mattpocock/skills)             |
+
+Most of these come from [mattpocock/skills](https://github.com/mattpocock/skills);
+`frontend-design` comes from [vercel-labs/open-agents](https://github.com/vercel-labs/open-agents),
+and `shadcn` comes from [shadcn/ui](https://github.com/shadcn/ui).
+
 ## Auth
 
-NextAuth.js is intentionally **not** included in this scaffold — see
-`docs/adr/0002-auth-omitted.md`. Auth strategy and provider choice vary too
+NextAuth.js is intentionally **not** included in this scaffold. Auth strategy and provider choice vary too
 much per downstream project to pick a sensible default here, and ripping out
 an unused auth config is more work than adding one when it's actually
 needed.
@@ -70,9 +124,7 @@ variables the same way it already validates `DATABASE_URL`.
 
 ## Out of scope
 
-Per `docs/adr/0001-dev-only-docker-scope.md`, this scaffold covers local
-development only. The following are explicitly left to each downstream
-project to decide and implement:
+This scaffold covers local development only. The following are explicitly left to each downstream project to decide and implement:
 
 - **Production deployment** (hosting platform, CI/CD to prod, etc.)
 - **A production Docker build target** — the `Dockerfile` here is
@@ -87,8 +139,7 @@ yet, and downstream projects would likely delete or rewrite it anyway.
 ## Database: migrations and seeding
 
 Drizzle migrations run via host-installed npm scripts as the **primary**
-workflow (requires Node on the host, but gives full IDE/editor integration —
-see `docs/adr/0003-host-scripts-primary-migration-path.md`). Every script also
+workflow (requires Node on the host, but gives full IDE/editor integration). Every script also
 has a `docker compose exec app` equivalent that works with no Node installed
 on the host.
 
@@ -96,12 +147,12 @@ The initial migration for the Stock example's schema is already generated and
 checked into `drizzle/` — a fresh clone only needs one migrate command, not a
 `db:generate` first.
 
-| Purpose                 | Host (primary)       | Container (fallback)                         |
-| ------------------------ | --------------------- | ---------------------------------------------- |
-| Apply migrations          | `npm run db:migrate`   | `docker compose exec app npm run db:migrate`   |
-| Generate a new migration  | `npm run db:generate`  | `docker compose exec app npm run db:generate`  |
-| Push schema without a migration file | `npm run db:push` | `docker compose exec app npm run db:push` |
-| Open Drizzle Studio (CLI) | `npm run db:studio`    | `docker compose exec app npm run db:studio`    |
+| Purpose                              | Host (primary)        | Container (fallback)                          |
+| ------------------------------------ | --------------------- | --------------------------------------------- |
+| Apply migrations                     | `npm run db:migrate`  | `docker compose exec app npm run db:migrate`  |
+| Generate a new migration             | `npm run db:generate` | `docker compose exec app npm run db:generate` |
+| Push schema without a migration file | `npm run db:push`     | `docker compose exec app npm run db:push`     |
+| Open Drizzle Studio (CLI)            | `npm run db:studio`   | `docker compose exec app npm run db:studio`   |
 
 The host path connects to Postgres via its published port (`POSTGRES_PORT` in
 `.env`); the container path connects to the `db` service directly. Both apply

@@ -18,7 +18,8 @@
     "preview": "next build && next start",
     "start": "next start",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "skills:install": "npx skills experimental_install"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.12.0",
